@@ -1,0 +1,153 @@
+:root {
+  color-scheme: dark;
+  --background: #000;
+  --number: #333333;
+  --function: #a5a5a5;
+  --operator: #ff9f0a;
+  --text: #fff;
+  --function-text: #111;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html, body { min-width: 280px; min-height: 100%; margin: 0; }
+
+body {
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(80, 80, 80, .24), transparent 48%),
+    #111;
+  color: var(--text);
+}
+
+button { font: inherit; }
+
+.calculator-shell {
+  width: min(100%, 390px);
+  min-height: min(820px, calc(100svh - 48px));
+  padding: 24px 20px 18px;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid rgba(255,255,255,.09);
+  border-radius: 42px;
+  background: var(--background);
+  box-shadow: 0 28px 90px rgba(0,0,0,.58), inset 0 1px 0 rgba(255,255,255,.05);
+  overflow: hidden;
+}
+
+.top-bar {
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #8e8e93;
+  font-size: 13px;
+  letter-spacing: .02em;
+}
+
+.app-name { font-weight: 600; }
+.top-dot { width: 7px; height: 7px; border-radius: 50%; background: #30d158; box-shadow: 0 0 12px rgba(48,209,88,.55); }
+
+.display {
+  min-height: 205px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-end;
+  padding: 20px 4px 26px;
+  overflow: hidden;
+}
+
+.expression {
+  width: 100%;
+  min-height: 25px;
+  color: #777;
+  font-size: 17px;
+  text-align: right;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.current-value {
+  display: block;
+  max-width: 100%;
+  color: #fff;
+  font-size: clamp(58px, 16vw, 82px);
+  font-weight: 300;
+  line-height: 1.12;
+  letter-spacing: -4px;
+  text-align: right;
+  overflow: hidden;
+  text-overflow: clip;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.keypad {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  padding-bottom: 12px;
+}
+
+.key {
+  width: 100%;
+  aspect-ratio: 1;
+  border: 0;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: var(--text);
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  font-size: 30px;
+  font-weight: 400;
+  transition: filter .12s ease, transform .12s ease, background .12s ease;
+}
+
+.key:active { filter: brightness(1.35); transform: scale(.94); }
+.key:focus-visible { outline: 3px solid rgba(255,255,255,.8); outline-offset: 3px; }
+.key-number { background: var(--number); }
+.key-function { background: var(--function); color: var(--function-text); font-size: 23px; font-weight: 500; }
+.key-operator { background: var(--operator); font-size: 35px; font-weight: 400; }
+.key-operator.is-selected { background: #fff; color: var(--operator); }
+.key-zero { grid-column: span 2; aspect-ratio: auto; border-radius: 999px; justify-content: start; padding-left: 29px; }
+
+.bottom-area {
+  min-height: 38px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 9px;
+}
+
+.home-indicator { width: 108px; height: 4px; border-radius: 10px; background: #fff; }
+.keyboard-hint { margin: 0; color: #555; font-size: 10px; letter-spacing: .02em; }
+
+@media (max-height: 700px) {
+  .calculator-shell { min-height: 0; padding-top: 16px; }
+  .display { min-height: 130px; padding-top: 10px; padding-bottom: 18px; }
+  .keypad { gap: 8px; }
+  .key { font-size: 25px; }
+  .key-operator { font-size: 30px; }
+  .key-function { font-size: 20px; }
+  .bottom-area { min-height: 28px; }
+}
+
+@media (max-width: 420px) {
+  body { padding: 0; background: #000; }
+  .calculator-shell { width: 100%; min-height: 100svh; border: 0; border-radius: 0; padding: max(20px, env(safe-area-inset-top)) 20px max(14px, env(safe-area-inset-bottom)); box-shadow: none; }
+  .display { min-height: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: .01ms !important; }
+}
